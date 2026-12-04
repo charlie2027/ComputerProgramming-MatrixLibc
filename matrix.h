@@ -8,6 +8,7 @@ float* matrixmultiply3x3(float* A, float* B);
 float* determinant2x2(float* A);
 float* determinant3x3(float* A);
 float* adjoint(float* A, int rows, int cols);
-float*
+float* invMatrix3x3(float* A, int rows, int cols);
+float* pseudoInverse(float* A, int rows, int cols);
 
 #endif
