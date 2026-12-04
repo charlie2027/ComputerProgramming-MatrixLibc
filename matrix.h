@@ -1,0 +1,13 @@
+#ifndef MATRIX_H  
+#define MATRIX_H  
+
+float* matrix_Addition(float* A, float* B, int rows, int cols);
+float* elementwisemultiply(float* A, float* B, int rows, int cols);
+float* transpose(float* A, int rows, int cols);
+float* matrixmultiply3x3(float* A, float* B);
+float* determinant2x2(float* A);
+float* determinant3x3(float* A);
+float* adjoint(float* A, int rows, int cols);
+float*
+
+#endif
