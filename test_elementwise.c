@@ -1,9 +1,9 @@
 #include<stdio.h>
 #include"matrix.h"
 int main() {
-    float A[6] = {2, 0, -3, 4, 5, 6};
-    float B[6] = {3, 8, 2, -2, 4, 5};
-    int rows = 2;
+    float A[9] = {2, 0, -3, 4, 5, 6, 7, 8, 9};
+    float B[9] = {3, 8, 2, -2, 4, 5, 1, 2, 3};
+    int rows = 3;
     int cols = 3;
 
     float* result = elementwisemultiply(A, B, rows, cols);
