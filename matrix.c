@@ -117,3 +117,12 @@ float* invMatrix3x3(float* A, int rows, int cols)
     free(det);
     return inv;
 }
+
+float* pseudoInverse(float* A, int rows, int cols)
+{
+    if (A == NULL || rows <= 0 || cols <= 0)
+        return NULL;
+
+    // Placeholder for pseudo-inverse implementation
+    return NULL;
+}
