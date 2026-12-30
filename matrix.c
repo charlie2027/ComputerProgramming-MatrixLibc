@@ -117,12 +117,35 @@ float* invMatrix3x3(float* A, int rows, int cols)
     free(det);
     return inv;
 }
-
 float* pseudoInverse(float* A, int rows, int cols)
 {
     if (A == NULL || rows <= 0 || cols <= 0)
         return NULL;
 
-    // Placeholder for pseudo-inverse implementation
-    return NULL;
+    float* A_transpose = transpose(A, rows, cols);
+    if (A_transpose == NULL)
+        return NULL;
+
+    float* A_transpose_A = matrixmultiply3x3(A_transpose, A);
+    if (A_transpose_A == NULL)
+    {
+        free(A_transpose);
+        return NULL;
+    }
+
+    float* inv_A_transpose_A = invMatrix3x3(A_transpose_A, cols, cols);
+    if (inv_A_transpose_A == NULL)
+    {
+        free(A_transpose);
+        free(A_transpose_A);
+        return NULL;
+    }
+
+    float* pseudo_inv = matrixmultiply3x3(inv_A_transpose_A, A_transpose);
+
+    free(A_transpose);
+    free(A_transpose_A);
+    free(inv_A_transpose_A);
+
+    return pseudo_inv;
 }
